@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta — Impacto del Celular | ECCI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2ee;
+  --surface: #ffffff;
+  --surface2: #f0ede9;
+  --ink: #1a1714;
+  --ink2: #5a5450;
+  --ink3: #9a9490;
+  --accent: #2d5a9e;
+  --accent-light: #e8eef8;
+  --accent2: #c2410c;
+  --accent2-light: #fff0ea;
+  --green: #166534;
+  --green-light: #dcfce7;
+  --amber: #92400e;
+  --amber-light: #fef3c7;
+  --red: #991b1b;
+  --red-light: #fee2e2;
+  --border: rgba(26,23,20,0.1);
+  --border2: rgba(26,23,20,0.18);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(26,23,20,0.07);
+  --shadow-md: 0 8px 32px rgba(26,23,20,0.11);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  color: #fff;
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, #2d5a9e33 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, #c2410c22 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #a09088;
+  margin-bottom: 1.25rem;
+  border: 1px solid #3a3530;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  max-width: 640px;
+  margin: 0 auto 1rem;
+  color: #fff;
+}
+
+.hero h1 em { font-style: italic; color: #7ba4e0; }
+
+.hero p {
+  font-size: 15px;
+  color: #a09088;
+  max-width: 480px;
+  margin: 0 auto 2rem;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-meta-item {
+  text-align: center;
+}
+
+.hero-meta-item .num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: #fff;
+  display: block;
+}
+
+.hero-meta-item .lbl {
+  font-size: 12px;
+  color: #6a6460;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  margin-bottom: 2rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .5rem;
+}
+
+.progress-label {
+  font-size: 13px;
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+.progress-pct {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #5b8de0);
+  border-radius: 4px;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  animation: fadeUp .4s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .5rem;
+}
+
+.card-type {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-bottom: .75rem;
+}
+
+.card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.card-hint {
+  font-size: 12px;
+  color: var(--ink3);
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-hint svg { width: 14px; height: 14px; flex-shrink: 0; opacity: .6; }
+
+/* ── OPTION BUTTONS ── */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.opt-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all .18s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.opt-btn .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+  transition: background .18s;
+}
+
+.opt-btn .opt-text { flex: 1; }
+.opt-btn .opt-text .opt-name { font-weight: 500; display: block; }
+.opt-btn .opt-text .opt-sub { font-size: 11px; color: var(--ink3); display: block; }
+
+.opt-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.opt-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.opt-btn.selected .icon { background: var(--accent); }
+.opt-btn.selected .opt-text .opt-sub { color: #5b8de0; }
+
+/* Concentration scale */
+.conc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.conc-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface2);
+  font-family: 'DM Sans', sans-serif;
+  transition: all .18s;
+}
+
+.conc-btn .conc-lvl {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.conc-btn .conc-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border);
+  margin: 8px auto 0;
+  transition: background .2s;
+}
+
+.conc-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+
+.conc-btn.selected { border-color: var(--accent); background: var(--accent-light); }
+.conc-btn.selected .conc-lvl { color: var(--accent); }
+.conc-btn[data-val="Bajo"] .conc-bar { width: 25%; }
+.conc-btn[data-val="Medio"] .conc-bar { width: 50%; }
+.conc-btn[data-val="Alto"] .conc-bar { width: 75%; }
+.conc-btn[data-val="Muy alto"] .conc-bar { width: 100%; }
+.conc-btn.selected .conc-bar { background: var(--accent); }
+
+/* ── NUMBER INPUT ── */
+.number-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+}
+
+.num-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  font-size: 20px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s;
+  line-height: 1;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.num-btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.num-btn:last-child  { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.num-btn:hover { background: var(--accent-light); }
+
+.num-display {
+  width: 80px;
+  height: 44px;
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+  border-left: none;
+  border-right: none;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  font-family: 'DM Serif Display', serif;
+  color: var(--ink);
+  background: var(--surface);
+  outline: none;
+}
+
+/* Remove spinner arrows */
+.num-display::-webkit-outer-spin-button,
+.num-display::-webkit-inner-spin-button { -webkit-appearance: none; }
+.num-display[type=number] { -moz-appearance: textfield; }
+
+/* ── SLIDER ── */
+.slider-container { padding: .5rem 0; }
+
+.slider-value-display {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.slider-value-display .big-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.slider-value-display .unit {
+  font-size: 16px;
+  color: var(--ink2);
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 33%), var(--border) var(--pct, 33%));
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(45,90,158,0.25);
+  cursor: pointer;
+  transition: transform .15s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+input[type=range]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .5rem;
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+/* ── SUBMIT BUTTON ── */
+.submit-wrap { margin-top: 1.5rem; }
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  letter-spacing: .02em;
+}
+
+.submit-btn:hover:not(:disabled) { opacity: .88; transform: translateY(-1px); }
+.submit-btn:active:not(:disabled) { transform: translateY(0); }
+.submit-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ── RESULTS ── */
+.results-section {
+  display: none;
+  animation: fadeUp .5s ease;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: var(--ink);
+  border-radius: var(--radius);
+  color: #fff;
+}
+
+.results-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: .5rem;
+  color: #fff;
+}
+
+.results-header p { font-size: 14px; color: #a09088; }
+
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.res-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.res-card.full { grid-column: 1 / -1; }
+
+.res-card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--ink3);
+  margin-bottom: .4rem;
+}
+
+.res-card-var {
+  font-size: 12px;
+  color: var(--ink2);
+  margin-bottom: .75rem;
+  font-weight: 500;
+}
+
+.res-card-value {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: .5rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: .25rem;
+}
+
+.badge-blue { background: var(--accent-light); color: var(--accent); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-red { background: var(--red-light); color: var(--red); }
+
+.comparison-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: .75rem;
+}
+
+.bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .8s cubic-bezier(.4,0,.2,1) .3s;
+}
+
+.bar-label { font-size: 11px; color: var(--ink3); white-space: nowrap; }
+
+.profile-card {
+  background: linear-gradient(135deg, var(--ink) 0%, #2a3f5f 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.profile-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  margin-bottom: .5rem;
+  color: #fff;
+}
+
+.profile-card .pf-risk {
+  font-size: 13px;
+  color: #a09088;
+  margin-bottom: 1rem;
+}
+
+.profile-indicators {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: .75rem;
+}
+
+.pf-pill {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.pf-ok { background: rgba(22,101,52,.35); color: #86efac; }
+.pf-warn { background: rgba(146,64,14,.35); color: #fcd34d; }
+.pf-bad { background: rgba(153,27,27,.35); color: #fca5a5; }
+
+.restart-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink2);
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all .18s;
+}
+
+.restart-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 12px;
+  color: var(--ink3);
+  border-top: 1px solid var(--border);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 540px) {
+  .hero { padding: 3rem 1.25rem 2.5rem; }
+  .hero h1 { font-size: 1.75rem; }
+  .hero-meta { gap: 1.25rem; }
+  .conc-grid { grid-template-columns: repeat(2,1fr); }
+  .res-grid { grid-template-columns: 1fr; }
+  .res-card.full { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Universidad ECCI · Estadística y Probabilidad · 2026-I</div>
+  <h1>¿Cómo afecta el <em>celular</em> tu rendimiento académico?</h1>
+  <p>Encuesta del Proyecto de Aula — Segundo Corte · Ingeniería en Sistemas</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="num">4</span>
+      <span class="lbl">variables</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">30</span>
+      <span class="lbl">estudiantes</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="num">~2'</span>
+      <span class="lbl">duración</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-header">
+      <span class="progress-label" id="prog-label">Pregunta 1 de 4</span>
+      <span class="progress-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- SURVEY FORM -->
+  <div id="survey-form">
+
+    <!-- Q1 -->
+    <div class="card" style="animation-delay:.05s">
+      <div class="card-num">Pregunta 1 de 4</div>
+      <div class="card-type">Variable cualitativa nominal · Categorías sin orden</div>
+      <h2>¿Cuál es el uso <em>principal</em> que le das al celular durante clases o momentos de estudio?</h2>
+      <div class="options-grid" id="q1-opts">
+        <button class="opt-btn" onclick="selectQ(1,'Redes sociales',this)">
+          <div class="icon">📱</div>
+          <div class="opt-text">
+            <span class="opt-name">Redes sociales</span>
+            <span class="opt-sub">Instagram, TikTok, X…</span>
+          </div>
+        </button>
+        <button class="opt-btn" onclick="selectQ(1,'Estudio',this)">
+          <div class="icon">📚</div>
+          <div class="opt-text">
+            <span class="opt-name">Estudio</span>
+            <span class="opt-sub">Apps académicas, PDF…</span>
+          </div>
+        </button>
+        <button class="opt-btn" onclick="selectQ(1,'Juegos',this)">
+          <div class="icon">🎮</div>
+          <div class="opt-text">
+            <span class="opt-name">Juegos</span>
+            <span class="opt-sub">Móviles u online</span>
+          </div>
+        </button>
+        <button class="opt-btn" onclick="selectQ(1,'Mensajería',this)">
+          <div class="icon">💬</div>
+          <div class="opt-text">
+            <span class="opt-name">Mensajería</span>
+            <span class="opt-sub">WhatsApp, Telegram…</span>
+          </div>
+        </button>
+        <button class="opt-btn" onclick="selectQ(1,'Entretenimiento',this)">
+          <div class="icon">🎬</div>
+          <div class="opt-text">
+            <span class="opt-name">Entretenimiento</span>
+            <span class="opt-sub">YouTube, Netflix…</span>
+          </div>
+        </button>
+      </div>
+      <div class="card-hint">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg>
+        33.3% de la muestra usa el celular para Estudio; 33.3% para Redes sociales.
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card" style="animation-delay:.12s">
+      <div class="card-num">Pregunta 2 de 4</div>
+      <div class="card-type">Variable cualitativa ordinal · Escala Bajo &lt; Medio &lt; Alto &lt; Muy alto</div>
+      <h2>¿Cómo describes tu nivel de <em>concentración</em> en clase?</h2>
+      <div class="conc-grid" id="q2-opts">
+        <button class="conc-btn" data-val="Bajo" onclick="selectQ(2,'Bajo',this)">
+          <span class="conc-lvl">Bajo</span>
+          <span style="font-size:11px;color:var(--ink3)">Me distraigo mucho</span>
+          <div class="conc-bar"></div>
+        </button>
+        <button class="conc-btn" data-val="Medio" onclick="selectQ(2,'Medio',this)">
+          <span class="conc-lvl">Medio</span>
+          <span style="font-size:11px;color:var(--ink3)">Atención parcial</span>
+          <div class="conc-bar"></div>
+        </button>
+        <button class="conc-btn" data-val="Alto" onclick="selectQ(2,'Alto',this)">
+          <span class="conc-lvl">Alto</span>
+          <span style="font-size:11px;color:var(--ink3)">Me concentro bien</span>
+          <div class="conc-bar"></div>
+        </button>
+        <button class="conc-btn" data-val="Muy alto" onclick="selectQ(2,'Muy alto',this)">
+          <span class="conc-lvl">Muy alto</span>
+          <span style="font-size:11px;color:var(--ink3)">Atención plena</span>
+          <div class="conc-bar"></div>
+        </button>
+      </div>
+      <div class="card-hint">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg>
+        El 66.7% de la muestra reportó concentración Baja o Media.
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card" style="animation-delay:.19s">
+      <div class="card-num">Pregunta 3 de 4</div>
+      <div class="card-type">Variable cuantitativa discreta · Valores enteros ≥ 0</div>
+      <h2>¿Cuántas veces revisas el celular durante una <em>sesión de clase</em> (~2 horas)?</h2>
+      <div class="number-control">
+        <button class="num-btn" onclick="changeNum(-1)">−</button>
+        <input type="number" class="num-display" id="v3" value="0" min="0" max="50" oninput="updateProgress()">
+        <button class="num-btn" onclick="changeNum(1)">+</button>
+      </div>
+      <div class="card-hint">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg>
+        Media muestral: 4.97 revisiones · Rango: 1–9 · Desv. estándar: 2.54
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="card" style="animation-delay:.26s">
+      <div class="card-num">Pregunta 4 de 4</div>
+      <div class="card-type">Variable cuantitativa continua · Valores reales ≥ 0</div>
+      <h2>¿Cuántas horas diarias usas el celular <em>en promedio</em>?</h2>
+      <div class="slider-container">
+        <div class="slider-value-display">
+          <span class="big-num" id="v4-disp">4.0</span>
+          <span class="unit">horas / día</span>
+        </div>
+        <input type="range" id="v4" min="0" max="12" step="0.5" value="4"
+          oninput="updateSlider(this)">
+        <div class="slider-labels">
+          <span>0 h</span><span>3 h</span><span>6 h</span><span>9 h</span><span>12 h</span>
+        </div>
+      </div>
+      <div class="card-hint">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.5v4M8 5.5v.5"/></svg>
+        Media muestral: 4.91 h · IC 95%: (4.35 – 5.47 h) · Rango: 2.5–7.5 h
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button class="submit-btn" id="submit-btn" onclick="submitSurvey()" disabled>
+        Ver mi perfil estadístico →
+      </button>
+    </div>
+
+  </div><!-- /survey-form -->
+
+  <!-- RESULTS -->
+  <div class="results-section" id="results">
+
+    <div class="results-header">
+      <h2>Tu perfil estadístico</h2>
+      <p>Comparado con la muestra de 30 estudiantes de Ingeniería en Sistemas · ECCI</p>
+    </div>
+
+    <div class="profile-card" id="profile-card">
+      <h3 id="pf-title">Perfil</h3>
+      <div class="pf-risk" id="pf-risk">—</div>
+      <div class="profile-indicators" id="pf-pills"></div>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-card">
+        <div class="res-card-label">V1 — Uso principal</div>
+        <div class="res-card-var">Cualitativa nominal</div>
+        <div class="res-card-value" id="r1-val">—</div>
+        <div id="r1-badge"></div>
+        <div class="comparison-bar" id="r1-bar" style="display:none">
+          <div class="bar-track"><div class="bar-fill" id="r1-fill" style="width:0%;background:var(--accent)"></div></div>
+          <span class="bar-label" id="r1-pct">—</span>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-card-label">V2 — Concentración</div>
+        <div class="res-card-var">Cualitativa ordinal</div>
+        <div class="res-card-value" id="r2-val">—</div>
+        <div id="r2-badge"></div>
+        <div class="comparison-bar" id="r2-bar" style="display:none">
+          <div class="bar-track"><div class="bar-fill" id="r2-fill" style="width:0%;background:var(--accent)"></div></div>
+          <span class="bar-label" id="r2-pct">—</span>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-card-label">V3 — Revisiones en clase</div>
+        <div class="res-card-var">Cuantitativa discreta</div>
+        <div class="res-card-value" id="r3-val">—</div>
+        <div id="r3-badge"></div>
+        <div class="comparison-bar" id="r3-bar" style="display:none">
+          <div class="bar-track"><div class="bar-fill" id="r3-fill" style="width:0%;background:var(--accent2)"></div></div>
+          <span class="bar-label" id="r3-pct">—</span>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <div class="res-card-label">V4 — Horas diarias</div>
+        <div class="res-card-var">Cuantitativa continua</div>
+        <div class="res-card-value" id="r4-val">—</div>
+        <div id="r4-badge"></div>
+        <div class="comparison-bar" id="r4-bar" style="display:none">
+          <div class="bar-track"><div class="bar-fill" id="r4-fill" style="width:0%;background:var(--accent2)"></div></div>
+          <span class="bar-label" id="r4-pct">—</span>
+        </div>
+      </div>
+
+      <div class="res-card full">
+        <div class="res-card-label">Datos del proyecto</div>
+        <div class="res-card-var">Parámetros estadísticos (n = 30)</div>
+        <table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:.5rem">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border)">
+              <th style="text-align:left;padding:6px 0;color:var(--ink3);font-weight:500">Medida</th>
+              <th style="text-align:center;padding:6px 0;color:var(--ink3);font-weight:500">V3 revisiones</th>
+              <th style="text-align:center;padding:6px 0;color:var(--ink3);font-weight:500">V4 horas/día</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:6px 0;color:var(--ink2)">Media (X̄)</td>
+              <td style="text-align:center;padding:6px 0;font-weight:500">4.97</td>
+              <td style="text-align:center;padding:6px 0;font-weight:500">4.91 h</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:6px 0;color:var(--ink2)">Mediana</td>
+              <td style="text-align:center;padding:6px 0">5</td>
+              <td style="text-align:center;padding:6px 0">5.2 h</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:6px 0;color:var(--ink2)">Desv. estándar</td>
+              <td style="text-align:center;padding:6px 0">2.54</td>
+              <td style="text-align:center;padding:6px 0">1.57 h</td>
+            </tr>
+            <tr>
+              <td style="padding:6px 0;color:var(--ink2)">IC 95%</td>
+              <td style="text-align:center;padding:6px 0">(4.06 ; 5.88)</td>
+              <td style="text-align:center;padding:6px 0">(4.35 ; 5.47 h)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <button class="restart-btn" onclick="restartSurvey()">← Responder de nuevo</button>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Proyecto de Aula · Segundo Corte · Primer semestre 2026<br>
+  Cristian Romero · Wilmer Londoño · Emmanuel Cala · Ingeniería en Sistemas · ECCI<br>
+  Docente: Diego Alejandro Becerra Becerra
+</footer>
+
+<script>
+const ans = { 1: null, 2: null };
+let sliderV4 = 4;
+
+function selectQ(q, val, btn) {
+  ans[q] = val;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateProgress();
+}
+
+function changeNum(delta) {
+  const el = document.getElementById('v3');
+  let v = parseInt(el.value) || 0;
+  v = Math.max(0, v + delta);
+  el.value = v;
+  updateProgress();
+}
+
+function updateSlider(el) {
+  sliderV4 = parseFloat(el.value);
+  document.getElementById('v4-disp').textContent = sliderV4.toFixed(1);
+  const pct = (sliderV4 / 12) * 100;
+  el.style.setProperty('--pct', pct + '%');
+}
+
+function updateProgress() {
+  const v3ok = document.getElementById('v3').value !== '' && parseInt(document.getElementById('v3').value) >= 0;
+  const done = (ans[1] ? 1 : 0) + (ans[2] ? 1 : 0) + (v3ok ? 1 : 0) + 1;
+  const pct = Math.min(100, Math.round((done / 4) * 100));
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+
+  const answered = (ans[1] ? 1 : 0) + (ans[2] ? 1 : 0) + (v3ok ? 1 : 0);
+  document.getElementById('prog-label').textContent =
+    answered < 3 ? `Pregunta ${answered + 1} de 4` : 'Lista para enviar';
+
+  document.getElementById('submit-btn').disabled = !(ans[1] && ans[2] && v3ok);
+}
+
+function badge(cls, txt) {
+  return `<span class="badge ${cls}">${txt}</span>`;
+}
+
+function barHtml(id, pct, color) {
+  setTimeout(() => {
+    const el = document.getElementById(id + '-fill');
+    if (el) { el.style.background = color; el.style.width = pct + '%'; }
+    document.getElementById(id + '-bar').style.display = 'flex';
+  }, 400);
+}
+
+function submitSurvey() {
+  const uso = ans[1];
+  const conc = ans[2];
+  const v3 = parseInt(document.getElementById('v3').value);
+  const v4 = sliderV4;
+
+  // ── V1 ──
+  const usoFreq = { 'Redes sociales': 33.3, 'Estudio': 33.3, 'Juegos': 13.3, 'Mensajería': 10, 'Entretenimiento': 10 };
+  const usoBadgeCls = uso === 'Estudio' ? 'badge-green' : 'badge-red';
+  const usoBadgeTxt = uso === 'Estudio' ? '33.3% de la muestra — uso académico' : `${usoFreq[uso]}% de la muestra — uso recreativo`;
+  document.getElementById('r1-val').textContent = uso;
+  document.getElementById('r1-badge').innerHTML = badge(usoBadgeCls, usoBadgeTxt);
+  barHtml('r1', usoFreq[uso], uso === 'Estudio' ? 'var(--green)' : 'var(--accent2)');
+  document.getElementById('r1-pct').textContent = usoFreq[uso] + '%';
+
+  // ── V2 ──
+  const concFreq = { 'Bajo': 33.3, 'Medio': 33.3, 'Alto': 23.3, 'Muy alto': 10 };
+  const concBadge = { 'Bajo': 'badge-red', 'Medio': 'badge-amber', 'Alto': 'badge-blue', 'Muy alto': 'badge-green' };
+  document.getElementById('r2-val').textContent = conc;
+  document.getElementById('r2-badge').innerHTML = badge(concBadge[conc], `${concFreq[conc]}% de la muestra`);
+  barHtml('r2', concFreq[conc], (conc === 'Alto' || conc === 'Muy alto') ? 'var(--green)' : 'var(--accent2)');
+  document.getElementById('r2-pct').textContent = concFreq[conc] + '%';
+
+  // ── V3 ──
+  const v3pct = Math.min(100, (v3 / 9) * 100);
+  const v3cls = v3 <= 3 ? 'badge-green' : v3 <= 6 ? 'badge-amber' : 'badge-red';
+  const v3txt = v3 < 4.06 ? 'Por debajo del IC 95% (4.06–5.88)' : v3 <= 5.88 ? 'Dentro del IC 95% (4.06–5.88)' : 'Por encima del IC 95%';
+  document.getElementById('r3-val').textContent = v3 + ' veces';
+  document.getElementById('r3-badge').innerHTML = badge(v3cls, v3txt);
+  barHtml('r3', v3pct, v3 >= 7 ? 'var(--red)' : v3 >= 4 ? '#ba7517' : 'var(--green)');
+  document.getElementById('r3-pct').textContent = 'de 9 máx';
+
+  // ── V4 ──
+  const v4pct = Math.min(100, (v4 / 12) * 100);
+  const v4cls = v4 < 4.35 ? 'badge-green' : v4 <= 5.47 ? 'badge-blue' : 'badge-red';
+  const v4txt = v4 < 4.35 ? 'Por debajo del IC 95% (4.35–5.47 h)' : v4 <= 5.47 ? 'Dentro del IC 95% (4.35–5.47 h)' : 'Por encima del IC 95%';
+  document.getElementById('r4-val').textContent = v4.toFixed(1) + ' h';
+  document.getElementById('r4-badge').innerHTML = badge(v4cls, v4txt);
+  barHtml('r4', v4pct, v4 >= 5.9 ? 'var(--red)' : v4 >= 4.35 ? 'var(--accent)' : 'var(--green)');
+  document.getElementById('r4-pct').textContent = 'de 12 h';
+
+  // ── PERFIL ──
+  let risk = 0;
+  const pills = [];
+  if (uso !== 'Estudio') { risk++; pills.push(['pf-bad', '⚠ Uso recreativo']); }
+    else pills.push(['pf-ok', '✓ Uso académico']);
+  if (conc === 'Bajo' || conc === 'Medio') { risk++; pills.push(['pf-bad', '⚠ Concentración ' + conc]); }
+    else pills.push(['pf-ok', '✓ Concentración ' + conc]);
+  if (v3 >= 7) { risk++; pills.push(['pf-bad', '⚠ ' + v3 + ' revisiones/sesión']); }
+    else pills.push(['pf-ok', '✓ ' + v3 + ' revisiones/sesión']);
+  if (v4 >= 5.9) { risk++; pills.push(['pf-warn', '⚠ ' + v4.toFixed(1) + ' h/día']); }
+    else pills.push(['pf-ok', '✓ ' + v4.toFixed(1) + ' h/día']);
+
+  const perfiles = [
+    { t: 'Uso académico óptimo', d: 'Estás por encima del 33.3% con mayor concentración de la muestra. Ningún factor de riesgo detectado.' },
+    { t: 'Perfil de riesgo bajo', d: 'Tienes 1 factor de riesgo. El impacto en tu rendimiento es mínimo según los datos.' },
+    { t: 'Perfil de riesgo moderado', d: 'Dos factores de riesgo. Posible impacto en concentración y rendimiento académico.' },
+    { t: 'Perfil de riesgo alto', d: 'Tres o más factores de riesgo. Compatible con el grupo de baja concentración (66.7% de la muestra).' }
+  ];
+  const pf = perfiles[Math.min(risk, 3)];
+  document.getElementById('pf-title').textContent = pf.t;
+  document.getElementById('pf-risk').textContent = pf.d;
+  document.getElementById('pf-pills').innerHTML = pills.map(([c, t]) => `<span class="pf-pill ${c}">${t}</span>`).join('');
+
+  // Show
+  document.getElementById('survey-form').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Init slider display
+  updateSlider(document.getElementById('v4'));
+}
+
+function restartSurvey() {
+  ans[1] = null; ans[2] = null;
+  document.querySelectorAll('.opt-btn, .conc-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('v3').value = 0;
+  document.getElementById('v4').value = 4;
+  updateSlider(document.getElementById('v4'));
+  updateProgress();
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('survey-form').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+updateSlider(document.getElementById('v4'));
+</script>
+</body>
+</html>
